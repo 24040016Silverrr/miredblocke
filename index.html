@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn - Inicio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uW/rT8F8z01hL2fH4lP2h/h/vR5yXzWdMhRz6/1J2F9/d5/t2/c+oP2D2zWvL2R9g==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Variables de color para consistencia */
+        :root {
+            --linkedin-blue: #0A66C2;
+            --background-gray: #d8b3eb;
+            --card-bg: #ffffff;
+            --border-color: #e0e0e0;
+            --text-color-primary: #4b4b4b;
+            --text-color-secondary: #6a6a6a;
+            --dark-gray: #212121;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--background-gray);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color-primary);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Barra de navegación */
+        .navbar {
+            background-color: var(--card-bg);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0 24px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: 52px;
+        }
+
+        .navbar__container {
+            width: 100%;
+            max-width: 1128px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .navbar__left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .linkedin-logo {
+            color: var(--linkedin-blue);
+            font-size: 2.2rem;
+            text-decoration: none;
+        }
+        
+        .linkedin-logo-text {
+            color: var(--dark-gray);
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-left: -5px;
+            text-decoration: none;
+        }
+        
+        .search-box {
+            background-color: #eef3f8;
+            border-radius: 4px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            max-width: 280px;
+        }
+
+        .search-box i {
+            color: var(--text-color-secondary);
+            margin-right: 5px;
+        }
+
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            font-size: 14px;
+            color: var(--text-color-primary);
+        }
+
+        .navbar__right ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+
+        .navbar__right li a, .user-profile {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-color-secondary);
+            text-decoration: none;
+            font-size: 12px;
+            padding: 10px;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .navbar__right li a:hover, .user-profile:hover {
+            color: var(--text-color-primary);
+        }
+
+        .user-profile img {
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            object-fit: cover;
+            margin-bottom: 4px;
+        }
+        
+        .user-profile span {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+
+        /* Contenido principal */
+        .main-content {
+            display: grid;
+            grid-template-columns: 240px 1fr 300px;
+            gap: 24px;
+            max-width: 1128px;
+            margin: 24px auto;
+        }
+
+        /* Columna izquierda */
+        .left-sidebar {
+            position: sticky;
+            top: 76px;
+            height: fit-content;
+        }
+
+        .profile-card {
+            text-align: center;
+            padding-top: 0;
+        }
+
+        .profile-banner {
+            height: 60px;
+            background-color: #d1e0e8;
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+            margin: -16px -16px 0;
+        }
+
+        .profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            margin-top: -40px;
+            object-fit: cover;
+            box-shadow: 0 0 0 1px var(--border-color);
+        }
+
+        .profile-info h3 {
+            margin: 8px 0 0;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .profile-info p {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: var(--text-color-secondary);
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid var(--border-color);
+            margin: 16px -16px;
+        }
+
+        .profile-stats {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+            gap: 8px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+        .stat-item small {
+            color: var(--text-color-secondary);
+        }
+        .stat-item span {
+            color: var(--linkedin-blue);
+            font-weight: 600;
+        }
+
+        .shortcuts-card h4 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-color-primary);
+        }
+
+        .shortcuts-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .shortcuts-card li a {
+            text-decoration: none;
+            color: var(--text-color-secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0;
+            font-size: 14px;
+            transition: color 0.2s;
+        }
+
+        .shortcuts-card li a:hover {
+            color: var(--linkedin-blue);
+        }
+        
+        .shortcuts-card li a i {
+            width: 16px;
+            text-align: center;
+        }
+
+        /* Columna central (Feed) */
+        .feed-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .create-post {
+            padding: 12px 16px;
+        }
+
+        .post-input-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .post-input-area input {
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 10px 15px;
+            flex-grow: 1;
+            font-size: 14px;
+            color: var(--text-color-primary);
+            background-color: var(--background-gray);
+            transition: border-color 0.2s;
+        }
+        .post-input-area input:focus {
+            border-color: var(--linkedin-blue);
+            background-color: var(--card-bg);
+        }
+
+        .post-actions {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 10px;
+        }
+
+        .post-action-btn {
+            text-decoration: none;
+            color: var(--text-color-secondary);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background-color 0.2s, color 0.2s;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .post-action-btn i {
+            font-size: 1.1em;
+        }
+
+        .post-action-btn:hover {
+            background-color: #f0f0f0;
+            color: var(--text-color-primary);
+        }
+
+        /* Publicación del feed */
+        .post-card .post-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .user-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .post-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .post-info strong {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-color-primary);
+        }
+
+        .post-info small {
+            font-size: 12px;
+            color: var(--text-color-secondary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .post-content {
+            margin-bottom: 10px;
+            line-height: 1.5;
+        }
+
+        .post-content p {
+            margin: 0;
+            font-size: 14px;
+            color: var(--text-color-primary);
+        }
+
+        .post-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 12px;
+            color: var(--text-color-secondary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 10px 0;
+            margin-bottom: 10px;
+        }
+        .post-stats span i {
+            color: var(--text-color-secondary);
+        }
+        
+        /* Estilos del menú de compartir */
+        .share-dropdown-container {
+            position: relative;
+            display: inline-block;
+        }
+
+        .share-dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--card-bg);
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+            padding: 8px 0;
+            margin-bottom: 8px;
+        }
+        
+        .share-dropdown-container:hover .share-dropdown-content {
+            display: block;
+        }
+
+        .share-dropdown-content a {
+            color: var(--text-color-primary);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            text-align: left;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .share-dropdown-content a:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Columna derecha */
+        .right-sidebar {
+            position: sticky;
+            top: 76px;
+            height: fit-content;
+        }
+
+        .news-card h4 {
+            margin: 0 0 10px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text-color-primary);
+        }
+
+        .news-card ul {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .news-card li {
+            margin-bottom: 8px;
+            display: flex;
+            align-items: flex-start;
+        }
+        .news-card li::before {
+            content: "•";
+            color: var(--text-color-secondary);
+            font-size: 1.2em;
+            margin-right: 8px;
+            line-height: 1.2;
+        }
+
+        .news-card a {
+            text-decoration: none;
+            color: var(--text-color-primary);
+            font-size: 14px;
+            font-weight: 600;
+            line-height: 1.3;
+            transition: color 0.2s;
+        }
+        .news-card a:hover {
+            color: var(--linkedin-blue);
+            text-decoration: underline;
+        }
+        .news-card small {
+            display: block;
+            font-size: 12px;
+            color: var(--text-color-secondary);
+            margin-top: 2px;
+            font-weight: normal;
+        }
+
+        .ads-card {
+            text-align: center;
+            padding-bottom: 0;
+        }
+
+        .ads-card small {
+            display: block;
+            text-align: right;
+            color: var(--text-color-secondary);
+            font-size: 12px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .ads-card img {
+            border-radius: 8px;
+            margin: 10px 0;
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .ads-card p {
+            font-size: 14px;
+            color: var(--text-color-primary);
+            margin-bottom: 0;
+        }
+        .ads-card p strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Nuevo estilo para los íconos de redes sociales en la columna derecha */
+        .social-media-card .social-icons-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-media-card .social-icons-vertical a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-color-primary);
+            font-size: 16px;
+            transition: color 0.2s;
+        }
+
+        .social-media-card .social-icons-vertical i {
+            font-size: 24px;
+        }
+
+        /* Colores al pasar el cursor */
+        .social-media-card .social-icons-vertical a.youtube:hover { color: #FF0000; }
+        .social-media-card .social-icons-vertical a.tiktok:hover { color: #000; }
+        .social-media-card .social-icons-vertical a.facebook:hover { color: #1877F2; }
+
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="navbar__container">
+            <div class="navbar__left">
+                <a href="#" class="linkedin-logo"><i class="fab fa-linkedin fa-2x"></i></a>
+                <a href="#" class="linkedin-logo-text">LinkedIn</a> 
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar">
+                </div>
+            </div>
+
+            <nav class="navbar__right">
+                <ul>
+                    <li><a href="#"><i class="fas fa-home"></i><span>Inicio</span></a></li>
+                    <li><a href="#"><i class="fas fa-user-friends"></i><span>Mi red</span></a></li>
+                    <li><a href="#"><i class="fas fa-briefcase"></i><span>Empleos</span></a></li>
+                    <li><a href="#"><i class="fas fa-comment-dots"></i><span>Mensajes</span></a></li>
+                    <li><a href="#"><i class="fas fa-bell"></i><span>Notificaciones</span></a></li>
+                    <li>
+                        <div class="user-profile">
+                            <img src="https://avatars.githubusercontent.com/u/231936771?v=4" alt="Foto de perfil">
+                            <span>Yo <i class="fas fa-caret-down"></i></span>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="left-sidebar">
+            <div class="profile-card card">
+                <div class="profile-banner"></div>
+                <img src="https://avatars.githubusercontent.com/u/231936771?v=4" alt="Foto de perfil" class="profile-img">
+                <div class="profile-info">
+                    <h3>Silvestre Chavez Martinez</h3>
+                    <p>Tecnico Superior Universitario</p>
+                </div>
+                <hr>
+                <div class="profile-stats">
+                    <div class="stat-item">
+                        <small>Quién ha visto tu perfil</small>
+                        <span>123</span>
+                    </div>
+                    <div class="stat-item">
+                        <small>Impresiones de tu publicación</small>
+                        <span>456</span>
+                    </div>
+                </div>
+            </div>
+            <div class="shortcuts-card card">
+                <h4>Atajos</h4>
+                <ul>
+                    <li><a href="grupos.html"><i class="fas fa-users"></i> Grupos</a></li>
+                    <li><a href="eventos.html"><i class="fas fa-star"></i> Eventos</a></li>
+                    <li><a href="hashtags.html"><i class="fas fa-hashtag"></i> Hashtags seguidos</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="feed-container">
+            <div class="create-post card">
+                <div class="post-input-area">
+                    <img src="https://avatars.githubusercontent.com/u/231936771?v=4" alt="Foto de perfil" class="user-avatar">
+                    <input type="text" placeholder="Comenzar una publicación">
+                </div>
+                <div class="post-actions">
+                    <a href="#" class="post-action-btn" style="color:#378FE9;" target="_blank"><i class="fas fa-image"></i><span>Foto</span></a>
+                    <a href="#" class="post-action-btn" style="color:#5F9B41;" target="_blank"><i class="fas fa-video"></i><span>Video</span></a>
+                    <a href="#" class="post-action-btn" style="color:#C37D16;" target="_blank"><i class="fas fa-calendar-alt"></i><span>Evento</span></a>
+                    <a href="#" class="post-action-btn" style="color:#E06847;" target="_blank"><i class="fas fa-newspaper"></i><span>Escribir artículo</span></a>
+                </div>
+            </div>
+            
+            <div class="post-card card">
+                <div class="post-header">
+                    <img src="https://avatars.githubusercontent.com/u/231936771?v=4" alt="Avatar" class="user-avatar">
+                    <div class="post-info">
+                        <strong>Nombre del usuario</strong>
+                        <small>Titular de la empresa</small>
+                        <small>2h • <i class="fas fa-globe-americas"></i></small>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>¡Gran día en la oficina! Trabajando en un nuevo proyecto que me emociona mucho. #innovacion #trabajo #desarrollo</p>
+                </div>
+                <div class="post-stats">
+                    <span><i class="fas fa-thumbs-up"></i> 123</span>
+                    <span>10 comentarios</span>
+                </div>
+                <div class="post-actions">
+                    <a href="#"><i class="fas fa-thumbs-up"></i> Me gusta</a>
+                    <a href="#"><i class="fas fa-comment"></i> Comentar</a>
+                    
+                    <div class="share-dropdown-container">
+                        <a href="#"><i class="fas fa-share"></i> Compartir</a>
+                        <div class="share-dropdown-content">
+                            <a href="#">Compartir en una publicación</a>
+                            <a href="#">Enviar en mensaje directo</a>
+                            <a href="#">Compartir en LinkedIn</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-sidebar">
+            <div class="news-card card">
+                <h4>LinkedIn Noticias</h4>
+                <ul>
+                    <li>
+                        <a href="#">Las mejores empresas para trabajar en 2024</a>
+                        <small>Hace 1 día • 1,234 lectores</small>
+                    </li>
+                    <li>
+                        <a href="#">El futuro del trabajo remoto</a>
+                        <small>Hace 3h • 567 lectores</small>
+                    </li>
+                    <li>
+                        <a href="#">Nuevas habilidades en demanda</a>
+                        <small>Hace 5h • 890 lectores</small>
+                    </li>
+                </ul>
+            </div>
+            <div class="ads-card card">
+                <small>Anuncio</small>
+                <img src="https://wp.tyt.com.mx/wp-content/uploads/2020/05/Captura-de-pantalla-2020-05-28-a-las-10.40.44-1024x662.png" alt="Anuncio" style="width: 100%;">
+                <p><strong>Curso de Python para principiantes.</strong> Aprende a programar desde cero. ¡Inscríbete ahora!</p>
+            </div>
+            
+            <div class="social-media-card card">
+                <div class="social-media-header">
+                    <h4>Sígueme en mis redes sociales</h4>
+                </div>
+                <div class="social-icons-vertical">
+                    <a href="http://www.youtube.com/@HatsuneMiku1522_" class="youtube" target="_blank">
+                        <i class="fab fa-youtube"></i> YouTube
+                    </a>
+                    <a href="https://www.tiktok.com/@hatsune.miku5475?is_from_webapp=1&sender_device=pc" class="tiktok" target="_blank">
+                        <i class="fab fa-tiktok"></i> TikTok
+                    </a>
+                    <a href="https://www.facebook.com/chavez.silvestre.2025" class="facebook" target="_blank">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>
